@@ -1,0 +1,39 @@
+cable_solver selftest
+  [PASS] tridiagonal-vs-dense-Jacobi order 1  rel_lambda_err=2.74816e-13
+  [PASS] tridiagonal-vs-dense-Jacobi order 2  rel_lambda_err=8.76895e-14
+  [PASS] tridiagonal-vs-dense-Jacobi order 3  rel_lambda_err=4.0823e-14
+  -- preset empty (a=0.5, m=0)
+  [PASS] empty order 1 fine rel err < 1e-4  f_fine=0.4999999992 f_ref=0.5 err=1.53e-09
+  [PASS] empty order 1 256-vs-16384 < 1e-4  rel_diff=6.27e-06
+  [PASS] empty order 2 fine rel err < 1e-4  f_fine=0.9999999939 f_ref=1 err=6.13e-09
+  [PASS] empty order 2 256-vs-16384 < 1e-4  rel_diff=2.51e-05
+  [PASS] empty order 3 fine rel err < 1e-4  f_fine=1.499999979 f_ref=1.5 err=1.38e-08
+  [PASS] empty order 3 256-vs-16384 < 1e-4  rel_diff=5.65e-05
+  -- preset center-heavy (a=0.5, m=100)
+  [PASS] center-heavy order 1 fine rel err < 1e-4  f_fine=0.03177803412 f_ref=0.03177803412 err=1.23e-11
+  [PASS] center-heavy order 1 256-vs-16384 < 1e-4  rel_diff=5.06e-08
+  [PASS] center-heavy order 2 fine rel err < 1e-4  f_fine=0.9999999939 f_ref=1 err=6.13e-09
+  [PASS] center-heavy order 2 256-vs-16384 < 1e-4  rel_diff=2.51e-05
+  [PASS] center-heavy order 3 fine rel err < 1e-4  f_fine=1.001012178 f_ref=1.001012184 err=6.15e-09
+  [PASS] center-heavy order 3 256-vs-16384 < 1e-4  rel_diff=2.52e-05
+  -- preset eccentric-0.05002 (a=0.05002, m=100)
+  [PASS] eccentric-0.05002 order 1 fine rel err < 1e-4  f_fine=0.07288860331 f_ref=0.07288860331 err=6.49e-11
+  [PASS] eccentric-0.05002 order 1 256-vs-16384 < 1e-4  rel_diff=2.59e-07
+  [PASS] eccentric-0.05002 order 2 fine rel err < 1e-4  f_fine=0.5268422955 f_ref=0.5268422964 err=1.7e-09
+  [PASS] eccentric-0.05002 order 2 256-vs-16384 < 1e-4  rel_diff=6.99e-06
+  [PASS] eccentric-0.05002 order 3 fine rel err < 1e-4  f_fine=1.052908094 f_ref=1.052908101 err=6.8e-09
+  [PASS] eccentric-0.05002 order 3 256-vs-16384 < 1e-4  rel_diff=2.79e-05
+  [PASS] center-heavy order2 clamp |u| < 1e-5  |u_clamp|=8.63082e-10
+  [PASS] center-heavy order2 f ≈ 1.000000 Hz  f2=0.999999993872
+  [PASS] center-heavy order2/order3 separated > 5e-4 Hz  f2=0.9999999939 f3=1.001012178 gap=0.00101218
+  [PASS] center-heavy order3 f ≈ 1.001012 Hz  f3=1.00101217775
+  [PASS] mode 1 normalized max|u|=1  max=1
+  [PASS] mode 2 normalized max|u|=1  max=1
+  [PASS] mode 3 normalized max|u|=1  max=1
+  [PASS] empty string order 1 f = n/2 Hz  f=0.499999999234 err=1.53e-09
+  [PASS] empty string order 2 f = n/2 Hz  f=0.999999993872 err=6.13e-09
+  [PASS] empty string order 3 f = n/2 Hz  f=1.49999997932 err=1.38e-08
+  [PASS] deterministic repeated fine solve (freq + shapes bit-identical)
+  [INFO] peak_rss_kb(fine solve)=29696
+SELFTEST_OK
+exit=0

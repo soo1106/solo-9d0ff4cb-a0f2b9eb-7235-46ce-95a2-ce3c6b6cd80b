@@ -1,0 +1,111 @@
+目标服务：http://127.0.0.1:5000
+  [OK] /healthz 就绪
+  [PASS] 首页包含内容标记：拉索
+  [PASS] 首页包含内容标记：夹点
+  [PASS] 首页包含内容标记：0.05
+  [PASS] 首页包含内容标记：0.95
+  [PASS] 首页包含内容标记：100
+  [PASS] 首页包含内容标记：center-heavy
+  [PASS] 首页包含内容标记：eccentric
+  [PASS] 首页包含内容标记：256
+  [PASS] 首页包含内容标记：16384
+  [PASS] 首页包含内容标记：app.js
+  [PASS] 首页包含内容标记：style.css
+  [PASS] 静态资源可访问 /static/app.js
+  [PASS] 静态资源可访问 /static/style.css
+  [PASS] /api/presets 返回三个内置样例  ids=['empty', 'center-heavy', 'eccentric']
+
+-- 样例 empty a=0.5 m=0.0 --
+  [PASS] empty 细档求解成功  http=200
+  [PASS] empty 返回前三阶  n=3
+  [PASS] empty 频率严格升序且互不相同  freqs=[0.5, 0.99999999, 1.49999998]
+  [PASS] empty 细档 C++ RSS < 64 MiB  peak_rss=32200 KB = 31.45 MiB
+  [PASS] empty 第1阶频率对参考误差 < 0.01%  f=0.4999999992 ref=0.5000000000 rel=1.53e-09
+  [PASS] empty 第1阶振型采样 241 点、x∈[0,1]
+  [PASS] empty 第1阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] empty 第1阶夹点坐标回传正确
+  [PASS] empty 第2阶频率对参考误差 < 0.01%  f=0.9999999939 ref=1.0000000000 rel=6.13e-09
+  [PASS] empty 第2阶振型采样 241 点、x∈[0,1]
+  [PASS] empty 第2阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] empty 第2阶夹点坐标回传正确
+  [PASS] empty 第3阶频率对参考误差 < 0.01%  f=1.4999999793 ref=1.5000000000 rel=1.38e-08
+  [PASS] empty 第3阶振型采样 241 点、x∈[0,1]
+  [PASS] empty 第3阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] empty 第3阶夹点坐标回传正确
+
+-- 样例 center-heavy a=0.5 m=100.0 --
+  [PASS] center-heavy 细档求解成功  http=200
+  [PASS] center-heavy 返回前三阶  n=3
+  [PASS] center-heavy 频率严格升序且互不相同  freqs=[0.03177803, 0.99999999, 1.00101218]
+  [PASS] center-heavy 细档 C++ RSS < 64 MiB  peak_rss=32328 KB = 31.57 MiB
+  [PASS] center-heavy 第1阶频率对参考误差 < 0.01%  f=0.0317780341 ref=0.0317780341 rel=7.59e-10
+  [PASS] center-heavy 第1阶振型采样 241 点、x∈[0,1]
+  [PASS] center-heavy 第1阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] center-heavy 第1阶夹点坐标回传正确
+  [PASS] center-heavy 第2阶频率对参考误差 < 0.01%  f=0.9999999939 ref=1.0000000000 rel=6.13e-09
+  [PASS] center-heavy 第2阶振型采样 241 点、x∈[0,1]
+  [PASS] center-heavy 第2阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] center-heavy 第2阶夹点坐标回传正确
+  [PASS] center-heavy 第3阶频率对参考误差 < 0.01%  f=1.0010121777 ref=1.0010121800 rel=2.25e-09
+  [PASS] center-heavy 第3阶振型采样 241 点、x∈[0,1]
+  [PASS] center-heavy 第3阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] center-heavy 第3阶夹点坐标回传正确
+
+-- 样例 eccentric a=0.05002 m=100.0 --
+  [PASS] eccentric 细档求解成功  http=200
+  [PASS] eccentric 返回前三阶  n=3
+  [PASS] eccentric 频率严格升序且互不相同  freqs=[0.0728886, 0.5268423, 1.05290809]
+  [PASS] eccentric 细档 C++ RSS < 64 MiB  peak_rss=32328 KB = 31.57 MiB
+  [PASS] eccentric 第1阶频率对参考误差 < 0.01%  f=0.0728886033 ref=0.0728886033 rel=1.00e-10
+  [PASS] eccentric 第1阶振型采样 241 点、x∈[0,1]
+  [PASS] eccentric 第1阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] eccentric 第1阶夹点坐标回传正确
+  [PASS] eccentric 第2阶频率对参考误差 < 0.01%  f=0.5268422955 ref=0.5268422964 rel=1.70e-09
+  [PASS] eccentric 第2阶振型采样 241 点、x∈[0,1]
+  [PASS] eccentric 第2阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] eccentric 第2阶夹点坐标回传正确
+  [PASS] eccentric 第3阶频率对参考误差 < 0.01%  f=1.0529080937 ref=1.0529081010 rel=6.97e-09
+  [PASS] eccentric 第3阶振型采样 241 点、x∈[0,1]
+  [PASS] eccentric 第3阶最大位移幅值归一为 1  max|u|=1.0000000000
+  [PASS] eccentric 第3阶夹点坐标回传正确
+  [PASS] 居中重夹具第二阶夹点位移绝对值 < 1e-5  |u_clamp|=8.631e-10
+  [PASS] 第二阶 f ≈ 1.000000 Hz（夹点节点）  f2=0.9999999939
+  [PASS] 第二、三阶频率分离（gap > 0.0005 Hz）且分别返回  f2=0.9999999939 f3=1.0010121777 gap=0.001012
+  [PASS] 第三阶 f ≈ 1.001012 Hz  f3=1.0010121777
+
+-- 输入校验 --
+  [PASS] 越界/非法输入返回 400 中文错误：/api/solve?a=0.04&m=10  http=400 error=夹点距左端距离 a超出允许范围：必须在 0.05～0.95 米 之间（当前 0.04 m）
+  [PASS] 越界/非法输入返回 400 中文错误：/api/solve?a=0.96&m=10  http=400 error=夹点距左端距离 a超出允许范围：必须在 0.05～0.95 米 之间（当前 0.96 m）
+  [PASS] 越界/非法输入返回 400 中文错误：/api/solve?a=0.5&m=101  http=400 error=夹具质量 m超出允许范围：必须在 0～100 千克 之间（当前 101 kg）
+  [PASS] 越界/非法输入返回 400 中文错误：/api/solve?a=0.5&m=-0.01  http=400 error=夹具质量 m超出允许范围：必须在 0～100 千克 之间（当前 -0.01 kg）
+  [PASS] 越界/非法输入返回 400 中文错误：/api/solve?a=abc&m=1  http=400 error=夹点距左端距离 a“abc”不是有效数字
+  [PASS] 越界/非法输入返回 400 中文错误：/api/solve?a=0.5&m=NaN  http=400 error=夹具质量 m必须是有限数字
+  [PASS] 越界/非法输入返回 400 中文错误：{'a': 0.01, 'm': 5}  http=400 error=夹点距左端距离 a超出允许范围：必须在 0.05～0.95 米 之间（当前 0.01 m）
+  [PASS] 越界/非法输入返回 400 中文错误：{'a': 0.5, 'm': 100.5}  http=400 error=夹具质量 m超出允许范围：必须在 0～100 千克 之间（当前 100.5 kg）
+  [PASS] 越界报错后合法请求仍正常（无状态污染）
+
+-- 居中样例连跑三次细档（重复性） --
+  [PASS] 先运行偏心样例
+  [PASS] 居中细档第 1 次运行成功
+  [PASS] 居中细档第 2 次运行成功
+  [PASS] 居中细档第 3 次运行成功
+  [PASS] 三次运行频率与振型逐值完全一致
+  [PASS] 三次结果与此前居中结果一致
+
+-- 256/16384 收敛对照 --
+  [PASS] /api/convergence 正常  http=200
+  [PASS] 全部 9 项细档相对误差最大值 < 0.01%  worst=1.379e-08 (1.379e-06%)
+  [PASS] 256↔16384 相对差最大值 < 0.01%  worst=5.646e-05
+  [PASS] 收敛 empty 第1阶 细档误差  eFine=1.53e-09 dCF=6.27e-06
+  [PASS] 收敛 empty 第2阶 细档误差  eFine=6.13e-09 dCF=2.51e-05
+  [PASS] 收敛 empty 第3阶 细档误差  eFine=1.38e-08 dCF=5.65e-05
+  [PASS] 收敛 center-heavy 第1阶 细档误差  eFine=1.23e-11 dCF=5.06e-08
+  [PASS] 收敛 center-heavy 第2阶 细档误差  eFine=6.13e-09 dCF=2.51e-05
+  [PASS] 收敛 center-heavy 第3阶 细档误差  eFine=6.15e-09 dCF=2.52e-05
+  [PASS] 收敛 eccentric 第1阶 细档误差  eFine=6.49e-11 dCF=2.59e-07
+  [PASS] 收敛 eccentric 第2阶 细档误差  eFine=1.70e-09 dCF=6.99e-06
+  [PASS] 收敛 eccentric 第3阶 细档误差  eFine=6.80e-09 dCF=2.79e-05
+  [PASS] /api/selftest 运行普通构建 C++ 断言并返回 SELFTEST_OK  rc=0
+
+==== 验收脚本：94/94 项通过 ====
+ALL_WEB_CHECKS_PASS

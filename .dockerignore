@@ -1,0 +1,27 @@
+# 版本控制与本地构建产物
+.git
+.gitignore
+
+# 本地编译产物（镜像内由源码重新构建）
+cable_solver
+cable_solver_asan
+*.o
+*.obj
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 本地验证日志/临时文件
+.asan-*
+.probe-*
+*.log
+tests/evidence/*.log
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store

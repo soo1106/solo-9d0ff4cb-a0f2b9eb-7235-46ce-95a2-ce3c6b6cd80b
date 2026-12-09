@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拉索测振夹具 · 前三阶频率与振型规避计算器</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>拉索装上测振夹具后，要避开哪些频率？</h1>
+    <p class="subtitle">
+      两端固定拉索一维小振幅横振 · 弦长 <b>L = 1 m</b> · 张力 <b>T = 1 N</b> ·
+      线密度 <b>μ = 1 kg/m</b> · 夹具视为夹点处的<b>点质量</b>
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 输入区 -->
+  <section class="card input-card" aria-label="参数输入">
+    <form id="solve-form" novalidate>
+      <div class="field">
+        <label for="a-input">夹点距左端距离 <var>a</var>（米）</label>
+        <input id="a-input" name="a" type="number" inputmode="decimal"
+               min="0.05" max="0.95" step="0.0001" value="0.5" required>
+        <div class="hint">允许范围 0.05 ～ 0.95 m</div>
+      </div>
+      <div class="field">
+        <label for="m-input">夹具质量 <var>m</var>（千克）</label>
+        <input id="m-input" name="m" type="number" inputmode="decimal"
+               min="0" max="100" step="0.1" value="100" required>
+        <div class="hint">允许范围 0 ～ 100 kg</div>
+      </div>
+      <div class="field">
+        <label for="n-select">离散档位</label>
+        <select id="n-select" name="segments">
+          <option value="16384" selected>细档 · 16384 段（交付默认）</option>
+          <option value="256">粗档 · 256 段（对照用）</option>
+        </select>
+        <div class="hint">夹点作为显式网格节点，左右段数之和等于总段数</div>
+      </div>
+      <div class="field actions">
+        <button type="submit" id="solve-btn" class="btn-primary">计算前三阶</button>
+        <button type="button" id="rerun-btn" class="btn-ghost" title="用当前参数再算一次">重跑</button>
+      </div>
+    </form>
+
+    <div class="presets" aria-label="内置样例">
+      <span class="presets-label">内置样例：</span>
+      {% for p in presets %}
+      <button type="button" class="preset-btn" data-preset="{{ p.id }}"
+              data-a="{{ p.a }}" data-m="{{ p.m }}">
+        <span class="preset-tag">{{ p.tag }}</span>{{ p.name }}
+      </button>
+      {% endfor %}
+    </div>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    <div id="status-line" class="status-line" aria-live="polite"></div>
+  </section>
+
+  <!-- 结果摘要表 -->
+  <section class="card" id="results-card" aria-label="频率结果">
+    <div class="card-head">
+      <h2>前三阶固有频率（按频率从低到高）</h2>
+      <div id="solve-meta" class="meta"></div>
+    </div>
+    <div class="table-scroll">
+      <table class="freq-table">
+        <thead>
+          <tr>
+            <th>阶次</th>
+            <th>波数 k (rad/m)</th>
+            <th>角频率 ω (rad/s)</th>
+            <th>频率 f (Hz)</th>
+            <th>夹点位移 |u(a)|<br><span class="th-note">最大位移已归一为 1</span></th>
+            <th>夹点状态</th>
+          </tr>
+        </thead>
+        <tbody id="freq-tbody">
+          <tr><td colspan="6" class="placeholder">正在计算…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      试车避频建议：以表中三阶频率（及相邻阶）为避开区间；重夹具居中时第二阶夹点近乎节点，
+      夹具自身振动小，但紧邻的第三阶（约 1.0010 Hz）夹点有明显位移，两阶必须分别关注。
+    </p>
+  </section>
+
+  <!-- 振型图 -->
+  <section id="modes-section" aria-label="振型图">
+    <h2 class="section-title">振型图（最大位移幅值归一为 1，红色标记为夹点）</h2>
+    <div id="mode-cards" class="mode-cards"></div>
+  </section>
+
+  <!-- 收敛对照 -->
+  <section class="card" id="convergence-card" aria-label="网格收敛对照">
+    <div class="card-head">
+      <h2>256 段 vs 16384 段逐阶频率误差对照</h2>
+      <button type="button" id="refresh-conv" class="btn-ghost small">重新计算对照</button>
+    </div>
+    <div id="conv-summary" class="conv-summary">正在加载三个内置样例的收敛对照…</div>
+    <div class="table-scroll">
+      <table class="conv-table">
+        <thead>
+          <tr>
+            <th>内置样例</th><th>阶次</th>
+            <th>f @256 段 (Hz)</th><th>f @16384 段 (Hz)</th><th>解析参考 (Hz)</th>
+            <th>|f₂₅₆−f₁₆₃₈₄|/f₁₆₃₈₄</th>
+            <th>细档相对误差<br><span class="th-note">对解析解</span></th>
+            <th>判定</th>
+          </tr>
+        </thead>
+        <tbody id="conv-tbody">
+          <tr><td colspan="8" class="placeholder">正在调用 C++ 对照求解…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      验收判据：三个样例前三阶的<b>细档（16384 段）相对误差均低于 0.01%</b>（1e-4）；
+      粗档与细档互差同表列出。解析参考由分段正弦特征方程
+      <code>m k² sin(ka) sin(k(1−a)) − k sin k = 0</code> 求根得到（空弦为 k=nπ）。
+    </p>
+  </section>
+
+  <!-- 说明 -->
+  <section class="card about-card">
+    <h2>模型与实现说明</h2>
+    <ul>
+      <li>控制方程 μ·w<sub>tt</sub> = T·w<sub>xx</sub>（x≠a），边界 w(0)=w(1)=0；
+        夹点位移连续，点质量满足 T[φ′(a⁺)−φ′(a⁻)] + mω²φ(a)=0。</li>
+      <li>C++17 求解器：夹点作为显式节点的分段均匀网格 + 线性有限元集中质量，
+        三对角广义特征问题经 Sturm 惯性二分求特征值、递推+Rayleigh 修正求振型；
+        仅用标准库，普通 <code>g++ -O2</code> 构建，细档进程峰值 RSS 约 5 MiB（限值 64 MiB）。</li>
+      <li>网页后端为 Flask，前端为原生 SVG 绘图（无外部 CDN 依赖）；可用
+        <code>docker compose up --build</code> 一键启动。</li>
+    </ul>
+  </section>
+
+  <footer class="site-footer">
+    <span>拉索夹具避频计算器 · C++ 数值核 + Flask + Docker Compose</span>
+    <span id="footer-rss"></span>
+  </footer>
+</main>
+
+<script id="initial-data" type="application/json">{{ initial_json | safe }}</script>
+<script id="preset-data" type="application/json">{{ presets | tojson }}</script>
+<script>window.__INITIAL_ERROR__ = {{ (initial_error or '') | tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
