@@ -35,13 +35,41 @@ C++ 求解器（`cpp/cable.cpp`，仅标准库）：
    两侧各自均匀，总段数恰为 `N`（256 / 16384 语义明确；`a=0.05002` 不落在整数对齐点也精确处理）。
 2. **线性有限元 + 行和集中质量**（等价变间距中心差分），组装三对角广义特征问题
    `K u = λ M u`，`λ = ω²`；夹点质量直接叠加到该节点集中质量对角元。
-3. 经 `M^{-1/2}` 变换为对称三对角标准问题，用 **LDL 惯性计数（Sturm 序列）+ 二分**
-   求前 3 阶特征值；另含稠密 Jacobi 交叉验证（小网格）。
+3. 经 `M^{-1/2}` 变换为对称三对角标准问题。**粗档（256 段）与一切小网格**仍用
+   **LDL 惯性计数（Sturm 序列）+ 二分**求前 3 阶特征值（另含稠密 Jacobi 交叉验证）；
+   **细档（N≥512）走加速路径**以降低连算 CPU：先用同一套组装逻辑构造 256 段粗网格、
+   经 Sturm 二分得到粗网格特征值作为位移种子（实测种子相对误差 ≤1.2e-4，且始终落在
+   目标特征值半间距的 1/20 以内），再在细网格三对角矩阵上做「固定位移逆迭代 +
+   Rayleigh 商迭代（RQI，对称矩阵三次收敛）」，每阶仅需个位数次 O(N) 三对角求解。
+   每个结果都用**相对残差 + Sturm 惯性计数（特征值序号）**双重核验，任一不过或阶序
+   异常即整体回退到与原路径完全一致的全量二分，因此数值正确性不依赖迭代的经验假设。
 4. 三点递推从左端 shooting 求振型，Rayleigh 商修正后再递推；
    最大绝对位移归一为 1，并在 241 个均匀绘图点上线性采样（输出采样再归一，保证绘出曲线峰值恰为 1）。
 5. `compare` 子命令同时跑 256/16384 段，并用特征方程
    `m k² sin(ka) sin(k(1−a)) − T k sin k = 0` 扫描求解析参考根
    （`m=0` 时为 `k=nπ`）。
+
+### 细档性能（24 组合首次求解，同机同 `g++ -O2` 构建）
+
+对 6 个夹点 `{0.05002, 0.25, 0.5, 0.50002, 0.75, 0.94998}` × 4 个质量 `{0,1,50,100}`
+共 24 种组合各做一次全新进程的 16384 段求解，`getrusage(RUSAGE_CHILDREN)` 累计
+user+system CPU 秒（7 轮中位数，证据见 `tests/evidence/cpu-24-*.log`，
+复跑 `python3 -I tests/bench_cpu.py <bin>`）：
+
+| 版本 | 24 组细档累计 CPU（中位） | 单次均值 | 比值 |
+|---|---|---|---|
+| 原版（全量 Sturm 二分） | **1.0525 s** | 43.85 ms | 1.00 |
+| 优化版（粗网格种子 + RQI） | **0.4167 s** | 17.36 ms | **0.396（约 1/2.5，≤ 0.5）** |
+
+数值结果与原版一致：24 组合 × 两档共 144 项逐阶频率相对差最大 **1.46e-8（限 1e-7）**，
+统一正负号后 34704 个振型点绝对差最大 **1.72e-5**、夹点位移绝对差最大 **4.80e-8**
+（均限 1e-3）；居中 100 kg 细档第二阶 `f=0.999999993872 Hz`，与 `0.9999999939` 仅差
+`2.79e-11 Hz`（限 1e-9），夹点 `|u|=8.63e-10` 仍为节点，且与第三阶分列。
+完整 771 项断言见 `tests/evidence/combos-24-equivalence.log`
+（`python3 -I tests/verify_24_combos.py <原版二进制> ./cable_solver`）。
+JSON 数值由 `snprintf("%.*g")` 输出，与原 `ostringstream(defaultfloat)` 逐字节等价
+（含 200 万随机数与边界值对照），接口字段与格式不变。
+
 
 关键物理结果（细档 16384，对解析解误差 ~1e-8 相对量级）：
 
@@ -74,10 +102,13 @@ C++ 求解器（`cpp/cable.cpp`，仅标准库）：
 ├── .dockerignore / .gitignore
 ├── tests/
 │   ├── verify_web.py       # 94 项端到端验收（标准库，对运行中的服务）
+│   ├── verify_24_combos.py # 24 组合 × 两档对原版的频率/振型/夹点严格等价（771 项）
+│   ├── bench_cpu.py        # 24 组细档首次求解累计 CPU 基准（getrusage，多轮中位）
 │   ├── js_smoke.js         # Node 无依赖前端渲染冒烟（DOM 桩 + 真实 JSON）
 │   ├── run_local_verify.sh # 一键：make → C++ 自测 → 启动/复用 Flask → 94 项验收
 │   ├── asan_check.sh       # ASan/UBSan 关键工况自测命令
-│   └── evidence/           # 实测证据：构建、C++ 自测、ASan 自测、Web 验收、收敛 JSON
+│   └── evidence/           # 实测证据：构建、C++ 自测、ASan 自测、Web 验收、收敛 JSON、
+│                           #   24 组合等价（combos-24-equivalence.log）、CPU 对照（cpu-24-*.log）
 └── README.md
 ```
 
@@ -160,8 +191,17 @@ curl -s -X POST http://localhost:5000/api/solve \
 - 网页端到端 `python3 -I tests/verify_web.py`：**94/94 通过**
   （`tests/evidence/web-verify.log`），覆盖页面/资源、三样品频率、归一化、
   夹点断言、8 类越界输入 400、三次细档重复性、收敛阈值、RSS、`/api/selftest`。
+- **24 组合 × 两档对原版严格等价**（`tests/verify_24_combos.py`，
+  证据 `tests/evidence/combos-24-equivalence.log`）：**771/771 通过**。144 项逐阶频率
+  相对差最大 1.46e-8（限 1e-7）；统一正负号后 34704 个 241 点振型绝对差最大 1.72e-5、
+  夹点位移绝对差最大 4.80e-8（均限 1e-3）；居中 100 kg 第二阶仍为夹点节点，
+  `f=0.999999993872 Hz` 与目标差 2.79e-11 Hz（限 1e-9）并与第三阶分列。
+- **细档 CPU 降至 ≤ 一半**（`tests/bench_cpu.py`，证据 `tests/evidence/cpu-24-*.log`）：
+  同机同 `g++ -O2` 构建，24 组细档首次求解累计子进程 CPU 中位数由原版 **1.0525 s**
+  降至 **0.4167 s**，比值 **0.396**（约 2.53× 加速，要求 ≤0.5）；粗档与小网格仍走原
+  Sturm 二分路径，结果不变；普通构建细档进程峰值 RSS 约 4.5–5 MiB（< 64 MiB）。
 - ASan+UBSan 构建（`-O1 -g -fsanitize=address,undefined`）运行完整 selftest：
-  `SELFTEST_OK`、33 项断言全部 PASS（含 ASan 下 RSS≈30 MiB 仍 < 64 MiB 的检查）、
+  `SELFTEST_OK`、全部断言 PASS（含 ASan 下 RSS≈34 MiB 仍 < 64 MiB 的检查）、
   无任何 sanitizer 诊断（`tests/evidence/asan-selftest-leak.log`，leak detection 开启；
   另有 `asan-selftest.log` 为含全部逐条样例输出的一次干净运行）；
   ASan 版 `solve/compare` 关键工况亦干净通过（证据见 `tests/evidence/asan-solve-center.json`、

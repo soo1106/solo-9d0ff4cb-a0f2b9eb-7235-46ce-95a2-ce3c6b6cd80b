@@ -34,6 +34,6 @@ cable_solver selftest
   [PASS] empty string order 2 f = n/2 Hz  f=0.999999993872 err=6.13e-09
   [PASS] empty string order 3 f = n/2 Hz  f=1.49999997932 err=1.38e-08
   [PASS] deterministic repeated fine solve (freq + shapes bit-identical)
-  [INFO] peak_rss_kb(fine solve)=30592 (30 MiB, limit 64 MiB)
-  [PASS] ordinary fine-build peak RSS < 64 MiB  peak_rss_kb=30592
+  [INFO] peak_rss_kb(fine solve)=34560 (34 MiB, limit 64 MiB)
+  [PASS] ordinary fine-build peak RSS < 64 MiB  peak_rss_kb=34560
 SELFTEST_OK

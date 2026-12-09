@@ -1,0 +1,13 @@
+svg cards: 3 | shape paths: 3 | clamp labels: 3 | table rows: 3 | convergence rows: 9
+conv summary: 9 项逐阶对照全部达标：细档（16384 段）对解析解最大相对误差 <b>1.38e-6%</b>（要求 &lt; 0.01%）；256↔16384 段最大相对差 <b>5.65e-3%</b>。
+  [PASS] 渲染 3 张 SVG 振型卡
+  [PASS] 每张卡一条振型折线
+  [PASS] 每张图标出夹点 a=0.50000 m
+  [PASS] 频率表 3 行
+  [PASS] 第 1 阶低频 0.0317780341 Hz 显示
+  [PASS] 第 2 阶 0.9999999939 Hz（≈1.000000）显示
+  [PASS] 第 3 阶 1.0010121777 Hz 分别显示
+  [PASS] 第二阶夹点节点位移 8.63e-10 显示
+  [PASS] 收敛表 9 行（3 样品 × 3 阶）
+  [PASS] 收敛摘要判定全部达标
+JS_SMOKE_OK

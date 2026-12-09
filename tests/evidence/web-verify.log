@@ -1,4 +1,4 @@
-目标服务：http://127.0.0.1:5000
+目标服务：http://127.0.0.1:5001
   [OK] /healthz 就绪
   [PASS] 首页包含内容标记：拉索
   [PASS] 首页包含内容标记：夹点
@@ -19,7 +19,7 @@
   [PASS] empty 细档求解成功  http=200
   [PASS] empty 返回前三阶  n=3
   [PASS] empty 频率严格升序且互不相同  freqs=[0.5, 0.99999999, 1.49999998]
-  [PASS] empty 细档 C++ RSS < 64 MiB  peak_rss=32200 KB = 31.45 MiB
+  [PASS] empty 细档 C++ RSS < 64 MiB  peak_rss=20224 KB = 19.75 MiB
   [PASS] empty 第1阶频率对参考误差 < 0.01%  f=0.4999999992 ref=0.5000000000 rel=1.53e-09
   [PASS] empty 第1阶振型采样 241 点、x∈[0,1]
   [PASS] empty 第1阶最大位移幅值归一为 1  max|u|=1.0000000000
@@ -37,7 +37,7 @@
   [PASS] center-heavy 细档求解成功  http=200
   [PASS] center-heavy 返回前三阶  n=3
   [PASS] center-heavy 频率严格升序且互不相同  freqs=[0.03177803, 0.99999999, 1.00101218]
-  [PASS] center-heavy 细档 C++ RSS < 64 MiB  peak_rss=32328 KB = 31.57 MiB
+  [PASS] center-heavy 细档 C++ RSS < 64 MiB  peak_rss=20224 KB = 19.75 MiB
   [PASS] center-heavy 第1阶频率对参考误差 < 0.01%  f=0.0317780341 ref=0.0317780341 rel=7.59e-10
   [PASS] center-heavy 第1阶振型采样 241 点、x∈[0,1]
   [PASS] center-heavy 第1阶最大位移幅值归一为 1  max|u|=1.0000000000
@@ -55,7 +55,7 @@
   [PASS] eccentric 细档求解成功  http=200
   [PASS] eccentric 返回前三阶  n=3
   [PASS] eccentric 频率严格升序且互不相同  freqs=[0.0728886, 0.5268423, 1.05290809]
-  [PASS] eccentric 细档 C++ RSS < 64 MiB  peak_rss=32328 KB = 31.57 MiB
+  [PASS] eccentric 细档 C++ RSS < 64 MiB  peak_rss=20224 KB = 19.75 MiB
   [PASS] eccentric 第1阶频率对参考误差 < 0.01%  f=0.0728886033 ref=0.0728886033 rel=1.00e-10
   [PASS] eccentric 第1阶振型采样 241 点、x∈[0,1]
   [PASS] eccentric 第1阶最大位移幅值归一为 1  max|u|=1.0000000000

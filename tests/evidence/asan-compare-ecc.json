@@ -2,10 +2,10 @@
   "ok": true,
   "a": 0.05002, "m": 100,
   "coarse_segments": 256, "fine_segments": 16384,
-  "peak_rss_kb": 11008,
+  "peak_rss_kb": 12160,
   "orders": [
     {"order": 1, "f_coarse_hz": 0.0728885844539045, "f_fine_hz": 0.0728886033073093, "f_reference_hz": 0.0728886033120408, "rel_diff_256_16384": 2.586605297e-07, "rel_err_fine_vs_ref": 6.491383951e-11},
-    {"order": 2, "f_coarse_hz": 0.526838612838042, "f_fine_hz": 0.526842295506833, "f_reference_hz": 0.52684229640476, "rel_diff_256_16384": 6.990078099e-06, "rel_err_fine_vs_ref": 1.704354553e-09},
-    {"order": 3, "f_coarse_hz": 1.05287874168609, "f_fine_hz": 1.05290809366237, "f_reference_hz": 1.05290810081914, "rel_diff_256_16384": 2.787705446e-05, "rel_err_fine_vs_ref": 6.797144715e-09}
+    {"order": 2, "f_coarse_hz": 0.526838612838042, "f_fine_hz": 0.526842295506834, "f_reference_hz": 0.52684229640476, "rel_diff_256_16384": 6.990078101e-06, "rel_err_fine_vs_ref": 1.704353289e-09},
+    {"order": 3, "f_coarse_hz": 1.05287874168609, "f_fine_hz": 1.05290809366237, "f_reference_hz": 1.05290810081914, "rel_diff_256_16384": 2.787705447e-05, "rel_err_fine_vs_ref": 6.797143661e-09}
   ]
 }

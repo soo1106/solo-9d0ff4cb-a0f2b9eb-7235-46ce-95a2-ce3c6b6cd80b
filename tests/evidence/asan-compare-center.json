@@ -2,10 +2,10 @@
   "ok": true,
   "a": 0.5, "m": 100,
   "coarse_segments": 256, "fine_segments": 16384,
-  "peak_rss_kb": 11008,
+  "peak_rss_kb": 11904,
   "orders": [
     {"order": 1, "f_coarse_hz": 0.0317780325162613, "f_fine_hz": 0.0317780341241308, "f_reference_hz": 0.031778034124523, "rel_diff_256_16384": 5.05968835e-08, "rel_err_fine_vs_ref": 1.234011672e-11},
     {"order": 2, "f_coarse_hz": 0.99997490048705, "f_fine_hz": 0.999999993872148, "f_reference_hz": 1, "rel_diff_256_16384": 2.509338525e-05, "rel_err_fine_vs_ref": 6.127851782e-09},
-    {"order": 3, "f_coarse_hz": 1.00098695724056, "f_fine_hz": 1.00101217774621, "f_reference_hz": 1.00101218390511, "rel_diff_256_16384": 2.519500382e-05, "rel_err_fine_vs_ref": 6.152673086e-09}
+    {"order": 3, "f_coarse_hz": 1.00098695724056, "f_fine_hz": 1.00101217774621, "f_reference_hz": 1.00101218390511, "rel_diff_256_16384": 2.519500382e-05, "rel_err_fine_vs_ref": 6.15267109e-09}
   ]
 }
